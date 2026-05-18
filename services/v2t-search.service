@@ -1,0 +1,16 @@
+[Unit]
+Description=V2T AI Search Daemon
+After=network.target
+
+[Service]
+Type=simple
+Environment=DISPLAY=:1
+Environment=XAUTHORITY=/run/user/1000/gdm/Xauthority
+Environment=PATH=/home/pandit/.nvm/versions/node/v20.20.2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+WorkingDirectory=/home/pandit/v2t-native
+ExecStart=/home/pandit/.nvm/versions/node/v20.20.2/bin/node /home/pandit/v2t-native/ai-search.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
